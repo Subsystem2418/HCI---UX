@@ -160,3 +160,6 @@ The map identifies opportunities to show confirmations, explain pending states a
 | `Docs/Benchmark/` | Visual benchmark synthesis. |
 | `Docs/Benchmark/screenshots/` | Screenshots from the Bridgefy exploration. |
 | `Docs/Customer-journey/` | Customer Journey Map. |
+
+## 8. Prototype
+- **Stage 1**: https://www.figma.com/proto/UhAd125GLDAXLPrUNQG8Ys/Avisa--stage-1-?node-id=16-45&p=f&t=regFOcBtdvIZBm8F-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=16%3A3&show-proto-sidebar=1
