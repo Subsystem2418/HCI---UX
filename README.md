@@ -163,3 +163,4 @@ The map identifies opportunities to show confirmations, explain pending states a
 
 ## 8. Prototype
 - **Stage 1**: https://www.figma.com/proto/UhAd125GLDAXLPrUNQG8Ys/Avisa--stage-1-?node-id=16-45&p=f&t=regFOcBtdvIZBm8F-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=16%3A3&show-proto-sidebar=1
+- https://www.figma.com/design/6XpdfYsHVRS0pW14QBO3e6/App-Emergencias-UX?node-id=0-1&t=PfdFxanv6AW49jbS-1
