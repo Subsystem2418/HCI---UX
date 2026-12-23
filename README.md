@@ -12,10 +12,11 @@ UX design project for a neighbourhood alert application in areas with unavailabl
 1. [Introduction](#1-introduction)
 2. [Team](#2-team)
 3. [Strategy](#3-strategy)
-4. [Solution Scope](#4-solution-scope)
-5. [Competitive Benchmark](#5-competitive-benchmark)
-6. [Customer Journey Map](#6-customer-journey-map)
-7. [Repository Contents](#7-repository-contents)
+4. [Emergency Definition](#4-emergency-definition)
+5. [Solution Scope](#5-solution-scope)
+6. [Competitive Benchmark](#6-competitive-benchmark)
+7. [Customer Journey Map](#7-customer-journey-map)
+8. [Repository Contents](#8-repository-contents)
 
 ---
 
@@ -79,7 +80,25 @@ These profiles guide design decisions and require validation with users from the
 
 ---
 
-## 4. Solution Scope
+## 4. Emergency Definition
+
+The application covers nine emergency types, grouped by how many people the danger affects or could reach. Every emergency is alerted immediately, so the criticality level defines **who is notified**, not how fast.
+
+| Level | When it applies | Emergency types | Who is notified |
+|---|---|---|---|
+| Community | The danger affects or could reach many people. | Wildfire, debris flow, river or canal overflow, earthquake and landslide. | The whole community in the area and emergency services. |
+| Personal | The danger affects one person or a small group. | Structural fire, fall or accident at home, sudden health problem and missing or lost person. | The relevant services, plus the emergency contact or neighbours, depending on the type. |
+| No level | The situation is not an emergency. | — | No alert is issued. |
+
+An earthquake is defined as grade VII or higher on the Mercalli scale, when structural damage occurs. Users never need to know the grade: they only report the damage they can see.
+
+Notifying emergency services is part of the design proposal and requires validation with the institutions involved.
+
+[Read the full emergency definition (in Spanish)](Docs/ArchivosReadme/DefinicionEmergencia.md)
+
+---
+
+## 5. Solution Scope
 
 The proposal is a mobile application with a main button for issuing warnings:
 
@@ -101,7 +120,7 @@ The application is intended to support neighbourhood coordination and existing c
 
 ---
 
-## 5. Competitive Benchmark
+## 6. Competitive Benchmark
 
 The benchmark compares tools that provide references for communication without internet, location sharing and alerts. Its findings support Strategy and Scope decisions.
 
@@ -134,7 +153,7 @@ Offline delivery, individual confirmations and location updates require further 
 
 ---
 
-## 6. Customer Journey Map
+## 7. Customer Journey Map
 
 The map represents the journey of a neighbour trying to communicate an emergency when usual channels fail. It is organised into four stages:
 
@@ -151,12 +170,14 @@ The map identifies opportunities to show confirmations, explain pending states a
 
 ---
 
-## 7. Repository Contents
+## 8. Repository Contents
 
 | Folder | Contents |
 |---|---|
 | `Docs/Value-Proposition/` | Value Proposition Canvas. |
 | `Docs/UX-Persona/` | Mateo, Valeria and Margarita’s profiles. |
+| `Docs/ArchivosReadme/` | Markdown documents linked from this README, including the emergency definition (in Spanish). |
+| `Docs/DefinicionEmergencia/` | Emergency definition in PDF (in Spanish). |
 | `Docs/Benchmark/` | Visual benchmark synthesis. |
 | `Docs/Benchmark/screenshots/` | Screenshots from the Bridgefy exploration. |
 | `Docs/Customer-journey/` | Customer Journey Map. |
