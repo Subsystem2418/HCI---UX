@@ -1,5 +1,7 @@
 # Neighbourhood Emergency Alerts and Coordination
 
+**English** | [Español](README_es.md)
+
 **Course:** ICC716-1: DISEÑO INTERFACE HUMANO COMPUTADOR — 2026  
 **University:** Universidad de La Frontera (UFRO), Temuco, Chile
 
@@ -14,9 +16,14 @@ UX design project for a neighbourhood alert application in areas with unavailabl
 3. [Strategy](#3-strategy)
 4. [Emergency Definition](#4-emergency-definition)
 5. [Solution Scope](#5-solution-scope)
-6. [Competitive Benchmark](#6-competitive-benchmark)
-7. [Customer Journey Map](#7-customer-journey-map)
-8. [Repository Contents](#8-repository-contents)
+6. [AI Feature](#6-ai-feature)
+7. [Competitive Benchmark](#7-competitive-benchmark)
+8. [Customer Journey Map](#8-customer-journey-map)
+9. [Low-fi and Wireframes](#9-low-fi-and-wireframes)
+10. [Prototype](#10-prototype)
+11. [Changes since Milestone 1](#11-changes-since-milestone-1)
+12. [AI Usage Log](#12-ai-usage-log)
+13. [Repository Contents](#13-repository-contents)
 
 ---
 
@@ -28,7 +35,7 @@ A digital solution must treat intermittent connectivity as a normal part of its 
 
 > “As the neighbour responsible for alerts in my area, I need to send an emergency warning and know who received it even when the signal is down, so I am not left wondering whether anyone managed to warn others.”
 
-Our project addresses this problem through a proposed application for issuing local alerts and checking receipt confirmations. The design process follows the planes of Jesse James Garrett’s Elements of User Experience.
+Our project addresses this problem through a proposed application for issuing local alerts and checking receipt confirmations. We call it **Avisa**. The design process follows the planes of Jesse James Garrett’s Elements of User Experience.
 
 ---
 
@@ -94,25 +101,32 @@ An earthquake is defined as grade VII or higher on the Mercalli scale, when stru
 
 Notifying emergency services is part of the design proposal and requires validation with the institutions involved.
 
-[Read the full emergency definition (in Spanish)](Docs/ArchivosReadme/DefinicionEmergencia.md)
+[Read the full emergency definition](Docs/ArchivosReadme/DefinicionEmergencia_en.md)
 
 ---
 
 ## 5. Solution Scope
 
-The proposal is a mobile application with a main button for issuing warnings:
+Avisa is a mobile application with a main button, **ALERTAR**, for issuing warnings:
 
-- **Short press:** send an alert preset during profile setup, using the current location.
-- **Long press:** select the alert type and specify where the emergency is happening.
-- **Local distribution:** attempt to transmit the warning to nearby compatible devices.
-- **Tracking:** check received confirmations.
-- **Map:** display the emergency and available recipient locations, subject to location-sharing permissions.
+- **Tap:** opens a menu to choose the emergency type and confirm the location.
+- **Press and hold:** the person says what is happening and the AI detects the emergency type.
 
-The design should provide a visible alternative for accessing custom alerts and evaluate mechanisms for preventing and correcting accidental activation.
+In both cases a 5-second countdown starts, and the alert can be cancelled before it is sent.
+
+### Flows
+
+| Flow | What it covers | Limits |
+|---|---|---|
+| **Main:** send an alert | Choose the type by hand or by voice, set the location and go through the countdown. | Only the 9 defined emergency types. |
+| **Secondary 1:** follow and close the alert | See who responded, message neighbours, notify those who have not answered and close the alert. | Only the person who sent the alert can close it. |
+| **Secondary 2:** receive and respond | Answer “I am fine”, “I am on my way” or “I need help”, and message the sender. | The person who receives the alert cannot close it. |
+
+[View the scope and flows (PDF)](Docs/Flujos/Flujos-Avisa_en.pdf)
 
 ### Design Conditions
 
-The communication technology, range and behaviour during interruptions require validation. The interface must distinguish confirmed receipt from the absence of confirmation.
+When there is no mobile coverage, the proposal is to send alerts by satellite and through nearby phones. The communication technology, range and behaviour during interruptions require validation. The interface must distinguish confirmed receipt from the absence of confirmation.
 
 Device receipt does not prove that a person has read the warning or will respond. Locations must indicate when they were updated and respect users’ sharing choices.
 
@@ -120,7 +134,23 @@ The application is intended to support neighbourhood coordination and existing c
 
 ---
 
-## 6. Competitive Benchmark
+## 6. AI Feature
+
+When the person presses and holds ALERTAR, they can say what is happening in their own words. The AI detects which of the 9 emergency types applies, shows it on screen and starts the countdown.
+
+- **It improves** the first stage of the Customer Journey Map, when stress makes it hard to think calmly.
+- **It does not guess:** if it does not understand, it sends nothing and offers to speak again or choose the type.
+- **The person stays in control:** they can cancel within 5 seconds, and the menu works without AI.
+
+We audited the feature with the 18 Human-AI Interaction guidelines by Amershi et al. (2019). After the corrections, 7 are met, 8 are partially met, 1 is not met and 2 are not applicable.
+
+In the prototype, the AI is simulated.
+
+[Read the summary](Docs/ArchivosReadme/FuncionalidadIA_en.md) or the [full AI report (PDF)](Docs/Funcionalidad-IA/FuncionalidadIA_en.pdf): autonomy contract, error matrix, HAI audit and evaluation plan.
+
+---
+
+## 7. Competitive Benchmark
 
 The benchmark compares tools that provide references for communication without internet, location sharing and alerts. Its findings support Strategy and Scope decisions.
 
@@ -153,7 +183,7 @@ Offline delivery, individual confirmations and location updates require further 
 
 ---
 
-## 7. Customer Journey Map
+## 8. Customer Journey Map
 
 The map represents the journey of a neighbour trying to communicate an emergency when usual channels fail. It is organised into four stages:
 
@@ -170,18 +200,56 @@ The map identifies opportunities to show confirmations, explain pending states a
 
 ---
 
-## 8. Repository Contents
+## 9. Low-fi and Wireframes
 
-| Folder | Contents |
+The first ideas were drawn on paper before the high-fidelity design.
+
+![Low-fi sketches](Docs/Low-fi/low-fi-avisa.jpg)
+
+[High-fidelity wireframes, Milestone 1 (PDF)](Docs/Wireframe%20HD/avisa-wireframes-hd.pdf)
+
+---
+
+## 10. Prototype
+
+- [Stage 1 prototype (Figma)](https://www.figma.com/proto/UhAd125GLDAXLPrUNQG8Ys/Avisa--stage-1-?node-id=16-45&p=f&t=regFOcBtdvIZBm8F-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=16%3A3&show-proto-sidebar=1)
+- [Current design (Figma)](https://www.figma.com/design/6XpdfYsHVRS0pW14QBO3e6/App-Emergencias-UX?node-id=0-1)
+
+---
+
+## 11. Changes since Milestone 1
+
+We answered the feedback from Milestone 1 and added the AI feature. The main changes are:
+
+- We defined what an emergency is, with 9 types and their criticality level.
+- We reduced the steps to send an alert: it is now possible to hold a single button and speak.
+- We added the scope, the navigation flows and the low-fi sketches to the repository.
+
+[Read all the changes](Docs/ArchivosReadme/CambiosHito1_en.md)
+
+---
+
+## 12. AI Usage Log
+
+The log shows where we used AI in both milestones, who used it, the main prompts and what the team decided.
+
+[Read the AI Usage Log](Docs/ArchivosReadme/AIUsageLog_en.md)
+
+---
+
+## 13. Repository Contents
+
+| Folder or file | Contents |
 |---|---|
-| `Docs/Value-Proposition/` | Value Proposition Canvas. |
-| `Docs/UX-Persona/` | Mateo, Valeria and Margarita’s profiles. |
-| `Docs/ArchivosReadme/` | Markdown documents linked from this README, including the emergency definition (in Spanish). |
-| `Docs/DefinicionEmergencia/` | Emergency definition in PDF (in Spanish). |
-| `Docs/Benchmark/` | Visual benchmark synthesis. |
-| `Docs/Benchmark/screenshots/` | Screenshots from the Bridgefy exploration. |
-| `Docs/Customer-journey/` | Customer Journey Map. |
-
-## 8. Prototype
-- **Stage 1**: https://www.figma.com/proto/UhAd125GLDAXLPrUNQG8Ys/Avisa--stage-1-?node-id=16-45&p=f&t=regFOcBtdvIZBm8F-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=16%3A3&show-proto-sidebar=1
-- https://www.figma.com/design/6XpdfYsHVRS0pW14QBO3e6/App-Emergencias-UX?node-id=0-1&t=PfdFxanv6AW49jbS-1
+| [`Docs/Value-Proposition/`](Docs/Value-Proposition/) | Value Proposition Canvas. |
+| [`Docs/UX-Persona/`](Docs/UX-Persona/) | Mateo, Valeria and Margarita’s profiles. |
+| [`Docs/ArchivosReadme/`](Docs/ArchivosReadme/) | Markdown documents: emergency definition, AI feature, changes since Milestone 1 and AI Usage Log, in English and Spanish. |
+| [`Docs/Definicion-Emergencia/`](Docs/Definicion-Emergencia/) | Emergency definition in PDF, in English and Spanish. |
+| [`Docs/Flujos/`](Docs/Flujos/) | Scope and navigation flows in PDF, in English and Spanish. |
+| [`Docs/Funcionalidad-IA/`](Docs/Funcionalidad-IA/) | AI feature report in PDF, in English and Spanish. |
+| [`Docs/Benchmark/`](Docs/Benchmark/) | Visual benchmark synthesis. |
+| [`Docs/Benchmark/screenshots/`](Docs/Benchmark/screenshots/) | Screenshots from the Bridgefy exploration. |
+| [`Docs/Customer-journey/`](Docs/Customer-journey/) | Customer Journey Map. |
+| [`Docs/Low-fi/`](Docs/Low-fi/) | Photo of the paper sketches. |
+| [`Docs/Wireframe HD/`](Docs/Wireframe%20HD/) | High-fidelity wireframes from Milestone 1. |
+| [`Docs/Uso-IA/`](Docs/Uso-IA/) | AI Usage Log from Milestone 1, with the original prompts. |

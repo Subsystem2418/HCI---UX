@@ -1,6 +1,10 @@
 # Definición de emergencia
 
+[English](DefinicionEmergencia_en.md) | **Español**
+
 Este documento define qué se considera una emergencia en **Avisa**, qué tipos incluye la app y a quién se avisa en cada caso. Es la base común del equipo para el diseño de las pantallas y los flujos.
+
+📄 **Versión en PDF:** [Definición_emergencia_es.pdf](../Definicion-Emergencia/Definici%C3%B3n_emergencia_es.pdf)
 
 ## Contenido
 
